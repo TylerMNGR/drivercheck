@@ -79,12 +79,13 @@
             text-transform: uppercase;
         }
 
-        .form-group input {
+        .form-group input, .form-group textarea {
             padding: 10px;
             font-size: 14px;
             border: 1px solid #cbd5e0;
             border-radius: 4px;
             background-color: #ffffff;
+            font-family: inherit;
         }
 
         .form-group input[readonly] {
@@ -152,6 +153,32 @@
 
         .fail-label {
             color: #e53e3e;
+        }
+
+        /* Defect Sections Styling */
+        .defect-section {
+            margin-top: 25px;
+            background-color: #fff5f5;
+            border: 1px solid #fed7d7;
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .defect-title {
+            color: #c53030;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Hidden dynamic text box class */
+        .hidden-panel {
+            display: none;
+        }
+
+        .small-input {
+            max-width: 150px;
         }
 
         .submit-btn {
@@ -254,6 +281,23 @@
         <div class="checklist-item"><span class="question-text">7. First Aid Kit Available and In Date</span><div class="options"><label class="option-label pass-label"><input type="radio" name="int_q7" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="int_q7" value="fail"> Fail</label></div></div>
         <div class="checklist-item"><span class="question-text">8. Defect Log/Book Present</span><div class="options"><label class="option-label pass-label"><input type="radio" name="int_q8" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="int_q8" value="fail"> Fail</label></div></div>
 
+        <!-- DEFECT REPORTING BOXES -->
+        <div class="defect-section">
+            <div class="defect-title">Defect Reporting</div>
+            
+            <!-- Dynamic description box (Only shows if a Fail radio button is selected) -->
+            <div id="defectDescriptionPanel" class="form-group hidden-panel" style="margin-bottom: 15px;">
+                <label for="defect-desc" style="color: #c53030;">If any defect is found please input in the box below:</label>
+                <textarea id="defect-desc" name="defect_description" rows="3" placeholder="Describe the vehicle defect symptoms here..."></textarea>
+            </div>
+
+            <!-- Log number box (Always visible, limited strictly to 6 numerical digits) -->
+            <div class="form-group">
+                <label for="defect-log-no">Please enter the defect log number here:</label>
+                <input type="text" id="defect-log-no" name="defect_log_number" class="small-input" pattern="\d{1,6}" maxlength="6" placeholder="e.g. 123456" inputmode="numeric">
+            </div>
+        </div>
+
         <button type="submit" id="submitBtn" class="submit-btn">Submit Checklist</button>
     </form>
 </div>
@@ -267,9 +311,34 @@
 
         document.getElementById('current-date').value = dateString;
         document.getElementById('current-time').value = timeString;
+        
+        setupDefectVisibilityLogic();
     });
 
-    // 2. Form submission handler to forward the structured data to your script URL
+    // 2. Logic to monitor checkboxes and auto-show the defect notes if a fail is recorded
+    function setupDefectVisibilityLogic() {
+        const radioButtons = document.querySelectorAll('input[type="radio"]');
+        const defectPanel = document.getElementById('defectDescriptionPanel');
+        const defectTextarea = document.getElementById('defect-desc');
+
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', () => {
+                // Check if ANY radio button with value 'fail' is checked
+                const hasFails = Array.from(document.querySelectorAll('input[value="fail"]')).some(r => r.checked);
+                
+                if (hasFails) {
+                    defectPanel.style.display = 'flex';
+                    defectTextarea.required = true; // Makes description mandatory if a fail is logged
+                } else {
+                    defectPanel.style.display = 'none';
+                    defectTextarea.required = false;
+                    defectTextarea.value = ''; // Clears box if toggled back to passes
+                }
+            });
+        });
+    }
+
+    // 3. Form submission handler to forward the structured data to your script URL
     document.getElementById('checklistForm').addEventListener('submit', function(e) {
         e.preventDefault();
         
@@ -277,8 +346,7 @@
         submitBtn.disabled = true;
         submitBtn.innerText = "Generating PDF & Sending...";
 
-        // Real Web App URL mapped natively
-        const googleScriptUrl = "https://script.google.com/macros/s/AKfycbzYq-XlV6WTZXZx8DR6BqdnbHDsjoknZlA5aK8naTeoj8Tdk7pNO8nbM1eQOw2kBQU/exec";
+        const googleScriptUrl = "https://script.google.com/macros/s/AKfycbwjmc7CrMroPKm34xi5T5h1Iadgm38IqGn6eBS03u6AMh2tuxWVKYvklaPxGqz2ZsSP/exec";
 
         const formData = new FormData(this);
         const urlEncodedData = new URLSearchParams(formData).toString();
