@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Daily Check</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            background-color: #ffffff;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e1e4e8;
+            padding-bottom: 20px;
+        }
+
+        .logo {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #1a202c;
+            margin: 0 0 15px 0;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .statement {
+            background-color: #fffaf0;
+            border-left: 4px solid #dd6b20;
+            color: #744210;
+            padding: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+            border-radius: 0 4px 4px 0;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .details-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            background-color: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .form-group input {
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            background-color: #ffffff;
+        }
+
+        .form-group input[readonly] {
+            background-color: #edf2f7;
+            color: #4a5568;
+            cursor: not-allowed;
+        }
+
+        .section-title {
+            background-color: #ebf8ff;
+            color: #2b6cb0;
+            padding: 8px 12px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .checklist-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: #2d3748;
+            padding-right: 15px;
+        }
+
+        .options {
+            display: flex;
+            gap: 15px;
+            white-space: nowrap;
+        }
+
+        .option-label {
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 6px;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+
+        .pass-label {
+            color: #38a169;
+        }
+
+        .fail-label {
+            color: #e53e3e;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: #3182ce;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 35px;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #2b6cb0;
+        }
+
+        .submit-btn:disabled {
+            background-color: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 480px) {
+            .details-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <img src="https://files.fm/thumb_show.php?i=2g24cn7m75" alt="Company Logo" class="logo">
+        <h1>Driver Daily Check</h1>
+    </div>
+
+    <div class="statement">
+        <strong>Important:</strong> Drivers are responsible for the condition of their vehicles when in use on the road. Any defects or symptoms of defects that could prevent the safe operation of a vehicle must be reported immediately to the main office.
+    </div>
+
+    <form id="checklistForm">
+        
+        <!-- Driver Details Fields -->
+        <div class="details-section">
+            <div class="form-group">
+                <label for="driver-name">Driver's Name</label>
+                <input type="text" id="driver-name" name="driver_name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="vehicle-reg">Vehicle Registration</label>
+                <input type="text" id="vehicle-reg" name="vehicle_reg" placeholder="Enter registration" required>
+            </div>
+            <div class="form-group">
+                <label for="current-date">Date</label>
+                <input type="text" id="current-date" name="check_date" readonly>
+            </div>
+            <div class="form-group">
+                <label for="current-time">Time</label>
+                <input type="text" id="current-time" name="check_time" readonly>
+            </div>
+        </div>
+        
+        <!-- SECTION 1: LIGHTS & EXTERIOR -->
+        <div class="section-title">Lights & Exterior</div>
+
+        <div class="checklist-item"><span class="question-text">1. Fuel level & Fuel Cap</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q1" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q1" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">2. Horn</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q2" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q2" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">3. Sidelight & Top</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q3" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q3" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">4. Headlights</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q4" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q4" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">5. Full Beam</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q5" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q5" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">6. Indicators / Hazards</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q6" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q6" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">7. Side Markers / Reflectors</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q7" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q7" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">8. Tyre Condition & Depth</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q8" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q8" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">9. Wheel Nuts RED/YELLOW</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q9" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q9" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">10. Rear Side Lights & Top</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q10" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q10" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">11. Brake Lights</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q11" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q11" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">12. Reverse Lights</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q12" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q12" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">13. Number Plate Lights</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q13" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q13" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">14. Fog Lights</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q14" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q14" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">15. Exterior Body Damage</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q15" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q15" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">16. Vehicle Glass Visibility / Clean</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q16" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q16" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">17. Window/Door Seals</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q17" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q17" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">18. Wipers / Screenwash</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q18" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q18" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">19. Lift/Step/Doors</span><div class="options"><label class="option-label pass-label"><input type="radio" name="ext_q19" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="ext_q19" value="fail"> Fail</label></div></div>
+
+        <!-- SECTION 2: INTERIOR CHECK -->
+        <div class="section-title">Interior Check</div>
+
+        <div class="checklist-item"><span class="question-text">1. Handbrake</span><div class="options"><label class="option-label pass-label"><input type="radio" name="int_q1" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="int_q1" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">2. Dash Warning Lights & Interior</span><div class="options"><label class="option-label pass-label"><input type="radio" name="int_q2" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="int_q2" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">3. Seat Belt Condition Driver</span><div class="options"><label class="option-label pass-label"><input type="radio" name="int_q3" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="int_q3" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">4. Seat Belt Condition Passengers</span><div class="options"><label class="option-label pass-label"><input type="radio" name="int_q4" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="int_q4" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">5. Seat Condition</span><div class="options"><label class="option-label pass-label"><input type="radio" name="int_q5" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="int_q5" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">6. Fire Extinguisher Condition</span><div class="options"><label class="option-label pass-label"><input type="radio" name="int_q6" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="int_q6" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">7. First Aid Kit Available and In Date</span><div class="options"><label class="option-label pass-label"><input type="radio" name="int_q7" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="int_q7" value="fail"> Fail</label></div></div>
+        <div class="checklist-item"><span class="question-text">8. Defect Log/Book Present</span><div class="options"><label class="option-label pass-label"><input type="radio" name="int_q8" value="pass" required> Pass</label><label class="option-label fail-label"><input type="radio" name="int_q8" value="fail"> Fail</label></div></div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">Submit Checklist</button>
+    </form>
+</div>
+
+<script>
+    // 1. Automatically fetch and input the current local date and time
+    window.addEventListener('DOMContentLoaded', () => {
+        const now = new Date();
+        const dateString = now.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: 'numeric' });
+        const timeString = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false });
+
+        document.getElementById('current-date').value = dateString;
+        document.getElementById('current-time').value = timeString;
+    });
+
+    // 2. Form submission handler to forward the structured data to your script URL
+    document.getElementById('checklistForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Generating PDF & Sending...";
+
+        // Real Web App URL mapped natively
+        const googleScriptUrl = "https://script.google.com/macros/s/AKfycbzYq-XlV6WTZXZx8DR6BqdnbHDsjoknZlA5aK8naTeoj8Tdk7pNO8nbM1eQOw2kBQU/exec";
+
+        const formData = new FormData(this);
+        const urlEncodedData = new URLSearchParams(formData).toString();
+
+        fetch(googleScriptUrl, {
+            method: "POST",
+            mode: "no-cors", 
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: urlEncodedData
+        })
+        .then(() => {
+            alert("Success! The checklist PDF has been generated and emailed directly to Tyler.");
+            this.reset();
+            location.reload(); 
+        })
+        .catch(error => {
+            console.error("Submission Error:", error);
+            alert("There was an error processing your form data. Please try again.");
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Submit Checklist";
+        });
+    });
+</script>
+
+</body>
+</html>
